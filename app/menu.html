@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>今天笨了吗？ · 设置</title></head>
+<body class="settings-page"><main class="dog-menu">
+<header><img src="/src/assets/bigdumbdog/clips/idle/00.png" alt="" width="44" height="44"><h1>今天笨了吗？</h1><button class="close" id="close" aria-label="关闭设置">×</button></header>
+<div class="quick-actions"><button id="kiss" class="hello">亲亲一下</button><button id="jump" class="hello jump-button">跳一跳</button></div>
+<section class="size"><div class="label-row"><label for="scale">调整大小</label><output id="scale-value">240 px</output></div><input id="scale" type="range" min="84" max="630" step="6" value="240"><div class="scale-labels"><span>小小一只</span><span>大大一只</span></div></section>
+<section class="switches">
+<label class="setting"><span>窗口置顶</span><input id="alwaysOnTop" type="checkbox" role="switch"><i></i></label>
+<label class="setting"><span>鼠标穿透<small>从托盘可恢复互动</small></span><input id="clickThroughLocked" type="checkbox" role="switch"><i></i></label>
+<div class="timed-setting"><label class="setting"><span>偶尔跳一跳</span><input id="occasionalJump" type="checkbox" role="switch"><i></i></label><div class="interval-controls"><label class="interval-row"><span>每</span><input id="jumpIntervalMinutes" type="number" min="1" max="1440" step="1" value="2" aria-label="偶尔跳一跳的间隔分钟数"><span>分钟</span></label><label class="interval-row"><span>连播</span><input id="jumpRepeats" type="number" min="1" max="10" step="1" value="3" aria-label="跳跃连播遍数"><span>遍</span></label></div></div>
+<div class="timed-setting"><label class="setting"><span>偶尔亲亲</span><input id="occasionalKiss" type="checkbox" role="switch"><i></i></label><div class="interval-controls"><label class="interval-row"><span>每</span><input id="kissIntervalMinutes" type="number" min="1" max="1440" step="1" value="5" aria-label="偶尔亲亲的间隔分钟数"><span>分钟</span></label><label class="interval-row"><span>连播</span><input id="kissRepeats" type="number" min="1" max="10" step="1" value="3" aria-label="亲亲连播遍数"><span>遍</span></label></div></div>
+<label class="setting"><span>开机启动</span><input id="autostart" type="checkbox" role="switch"><i></i></label>
+<label class="setting"><span>暂停键鼠监听</span><input id="listeningPaused" type="checkbox" role="switch"><i></i></label>
+</section>
+<footer><button id="reset">重置位置</button><button id="quit">退出大笨狗</button></footer>
+<p class="status" id="status" role="status">设置会自动保存</p>
+</main><script type="module" src="/src/menuMain.ts"></script></body></html>
