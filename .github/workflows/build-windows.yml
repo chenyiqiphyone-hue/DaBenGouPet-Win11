@@ -1,0 +1,38 @@
+name: Build customized BigDumbDog Windows
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - name: Install frontend dependencies
+        working-directory: app
+        run: npm ci
+      - name: Build frontend and Tauri executable
+        working-directory: app
+        run: npm run tauri:build -- --target x86_64-pc-windows-msvc
+      - name: Package portable build
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/DaBenGouPet-Win11 | Out-Null
+          Copy-Item app/src-tauri/target/x86_64-pc-windows-msvc/release/BigDumbDog.exe dist/DaBenGouPet-Win11/今天笨了吗.exe
+          Copy-Item 我的表情 dist/DaBenGouPet-Win11/ -Recurse
+          Copy-Item README.md dist/DaBenGouPet-Win11/
+          Compress-Archive -Path dist/DaBenGouPet-Win11 -DestinationPath dist/DaBenGouPet-Win11.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DaBenGouPet-Win11
+          path: dist/DaBenGouPet-Win11.zip
