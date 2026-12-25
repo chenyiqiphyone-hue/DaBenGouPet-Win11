@@ -44,3 +44,13 @@ BigDumbDog · 你敲键盘，它陪你赶工。鼠标凑过去，它也会凑过
 源码在 [app](app/)，测试在 [tests](tests/)。Windows 10、跨电脑兼容性及两小时稳定性仍待验证。
 
 [构建说明](docs/BUILD.md) · [测试记录](docs/VALIDATION.md) · [代码与素材说明](NOTICE.md) · [MIT 许可](LICENSE)
+
+## 本仓库的定制内容
+
+本仓库基于 [Killuadwl/BigDumbDog-DesktopPet](https://github.com/Killuadwl/BigDumbDog-DesktopPet) 的 MIT 开源代码，加入了用户提供的大笨狗素材。
+
+- `我的表情/kiss.gif` 使用用户提供的 `亲亲.gif`
+- `我的表情/jump.gif` 使用用户提供的 `蹦.gif`
+- `我的表情/素材库/` 保存完整 95 个 GIF 素材
+
+程序运行时会从 exe 同级的 `我的表情` 文件夹读取 `kiss.gif` 和 `jump.gif`。更新动作时退出程序，替换文件，再重新启动即可。
