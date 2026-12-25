@@ -60,7 +60,7 @@ export class DogAnimationController {
 export class BigDumbDogRenderer {
  readonly controller=new DogAnimationController();
  readonly ready:Promise<void>;
- private images={} as Record<Pose,CanvasImageSource[]>;private loaded=false;
+ private images={} as Record<Pose,CanvasImageSource[]>;private loaded=false; private customFrames:CanvasImageSource[]=[]; private customTimes:number[]=[]; private customStart=-Infinity;
  constructor(){
   const pending:Promise<void>[]=[];
   for(const pose of Object.keys(DOG_CLIPS) as Pose[]){this.images[pose]=DOG_CLIPS[pose].map(f=>{const i=new Image();i.src=urls[`./assets/bigdumbdog/clips/${pose}/${f.file}`];pending.push(i.decode());return i;});}
@@ -73,8 +73,11 @@ export class BigDumbDogRenderer {
   }
   this.ready=Promise.all(pending).then(()=>{this.loaded=true;});
  }
+ playCustom(frames:CanvasImageSource[], times:number[]) { this.customFrames=frames; this.customTimes=times; this.customStart=performance.now(); }
  frame(now:number, privacy:boolean) {
   if(!this.loaded) return;
+  const total=this.customTimes.reduce((a,b)=>a+b,0);
+  if(this.customFrames.length && now-this.customStart<total){ let t=now-this.customStart; let i=0; while(i<this.customTimes.length-1 && t>=this.customTimes[i]){t-=this.customTimes[i];i++;} return this.customFrames[i]; }
   const {pose,frame}=this.controller.select(now,privacy);
   return this.images[pose][frame];
  }

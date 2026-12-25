@@ -1,6 +1,7 @@
 import './dogUi.css';
 import {invoke} from '@tauri-apps/api/core';
 import {listen} from '@tauri-apps/api/event';
+import {decodeExpression} from './customExpression';
 import {getCurrentWindow} from '@tauri-apps/api/window';
 import {DogEngine} from './dogEngine';
 import type {DogSettings} from './dogSettings';
@@ -14,6 +15,7 @@ async function start(){
  cleanup.push(await listen<DogSettings>('kuro-settings',e=>apply(e.payload)));
  cleanup.push(await listen('bigdumbdog-kiss',()=>engine.kissDog()));
  cleanup.push(await listen('bigdumbdog-jump',()=>engine.jumpDog()));
+ cleanup.push(await listen<{bytes:number[]}>('bigdumbdog-expression',async e=>{ try { const clip=await decodeExpression(new Uint8Array(e.payload.bytes).buffer); if(clip)engine.playCustom(clip.frames,clip.times); } catch(err){ console.warn('expression decode failed',err); } }));
  cleanup.push(await listen<{relX:number;relY:number;insideWindow:boolean}>('kuro-cursor',e=>{
   engine.dogCursor(e.payload.relX,e.payload.relY,e.payload.insideWindow&&!dragging&&!settings?.listeningPaused);
  }));
@@ -39,3 +41,5 @@ canvas.addEventListener('mousedown',async e=>{
 });
 window.addEventListener('beforeunload',()=>{engine.stop();cleanup.forEach(f=>f());});
 void start().catch(console.error);
+
+

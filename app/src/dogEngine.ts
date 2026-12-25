@@ -24,6 +24,7 @@ export class DogEngine {
 
   kissDog() { this.dog.controller.kiss(performance.now()); }
   jumpDog() { this.dog.controller.jump(performance.now()); }
+  playCustom(frames:CanvasImageSource[], times:number[]) { this.dog.playCustom(frames,times); }
   setPrivacyMode(active: boolean) {
     this.privacy = active;
     if (active) this.dog.controller.clearActivity();
@@ -76,3 +77,5 @@ export class DogEngine {
     window.removeEventListener('resize', this.resize);
   }
 }
+
+

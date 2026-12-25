@@ -1,9 +1,11 @@
 import './dogUi.css';
 import {invoke} from '@tauri-apps/api/core';
-import {listen} from '@tauri-apps/api/event';
+import {listen,emit} from '@tauri-apps/api/event';
+import {EXPRESSION_NAMES} from './expressionLibrary';
 import type {DogSettings} from './dogSettings';
 let settings:DogSettings;let busy=false;
-const status=document.querySelector('#status')!;
+const status=document.querySelector('#status')!;const expressionList=document.querySelector<HTMLDivElement>('#expression-list')!;
+for(const name of EXPRESSION_NAMES){ const button=document.createElement('button'); button.type='button'; button.textContent=name; button.title='播放'+name; button.addEventListener('click',async()=>{ status.textContent='正在播放：'+name; try { const bytes=await invoke<Uint8Array>('custom_expression',{action:name}); await emit('bigdumbdog-expression',{bytes:Array.from(bytes)}); status.textContent='已播放：'+name; } catch { status.textContent='表情播放失败'; } }); expressionList.appendChild(button); }
 const scale=document.querySelector<HTMLInputElement>('#scale')!;
 const fields=['alwaysOnTop','clickThroughLocked','occasionalJump','occasionalKiss','autostart','listeningPaused'] as const;
 const intervals=['jumpIntervalMinutes','kissIntervalMinutes','jumpRepeats','kissRepeats'] as const;
@@ -45,3 +47,4 @@ async function start(){
  settings=await invoke<DogSettings>('get_settings');render();
 }
 void start().catch(()=>{status.textContent='暂时无法读取设置';});
+
