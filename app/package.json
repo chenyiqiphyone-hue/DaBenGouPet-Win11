@@ -11,7 +11,8 @@
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",
-    "test:controller": "node ../tests/controller.mjs"
+    "test:controller": "node ../tests/controller.mjs",
+    "test:expressions": "node ../tests/expression-library.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.2.0"

@@ -21,10 +21,14 @@ jobs:
       - name: Install frontend dependencies
         working-directory: app
         run: npm ci
+      - name: Run expression and controller tests
+        working-directory: app
+        run: |
+          npm run test:expressions
+          npm run test:controller
       - name: Build frontend and Tauri executable
         working-directory: app
-        run: npm run tauri:build -- --target x86_64-pc-windows-msvc
-      - name: Package portable build
+        run: npm run tauri:build -- --target x86_64-pc-windows-msvc      - name: Package portable build
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist/DaBenGouPet-Win11 | Out-Null
@@ -36,3 +40,5 @@ jobs:
         with:
           name: DaBenGouPet-Win11
           path: dist/DaBenGouPet-Win11.zip
+
+
